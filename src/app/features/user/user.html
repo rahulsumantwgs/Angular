@@ -1,0 +1,147 @@
+<!-- <div class="content-wrapper">
+
+  <form (ngSubmit)="onSubmit()" #userForm="ngForm" class="form-box">
+    <h2>{{ editUserId ? 'Update User' : 'Add User' }}</h2>
+
+    <div class="row">
+      <mat-form-field class="field">
+        <mat-label>First Name</mat-label>
+        <input matInput name="firstName" [(ngModel)]="firstName" required #fn="ngModel">
+        <mat-error *ngIf="fn.invalid && (fn.touched || userForm.submitted)">First name is required.</mat-error>
+      </mat-form-field>
+
+      <mat-form-field class="field">
+        <mat-label>Last Name</mat-label>
+        <input matInput name="lastName" [(ngModel)]="lastName" required #ln="ngModel">
+        <mat-error *ngIf="ln.invalid && (ln.touched || userForm.submitted)">Last name is required.</mat-error>
+      </mat-form-field>
+    </div>
+
+    <div class="row">
+      <mat-form-field class="field">
+        <mat-label>Email</mat-label>
+        <input matInput name="email" [(ngModel)]="email" required email #em="ngModel" (blur)="checkEmail(em)" />
+        <mat-error *ngIf="emailExists">Email already exists.</mat-error>
+        <mat-error *ngIf="em.invalid && !emailExists && (em.touched || userForm.submitted)">Valid email is required.</mat-error>
+      </mat-form-field>
+
+      <mat-form-field class="field">
+        <mat-label>Pincode</mat-label>
+        <input matInput name="pincode" [(ngModel)]="pincode" required minlength="6" maxlength="6" #pc="ngModel">
+        <mat-error *ngIf="pc.invalid && (pc.touched || userForm.submitted)">Pincode must be 6 digits.</mat-error>
+      </mat-form-field>
+    </div>
+
+    <div class="row">
+      <mat-form-field class="field">
+        <mat-label>State</mat-label>
+        <mat-select name="state" [(ngModel)]="selectedState" required #st="ngModel" (selectionChange)="onStateChange()">
+          <mat-option *ngFor="let s of states" [value]="s.id">{{ s.name }}</mat-option>
+        </mat-select>
+        <mat-error *ngIf="st.invalid && (st.touched || userForm.submitted)">State is required.</mat-error>
+      </mat-form-field>
+
+      <mat-form-field class="field">
+        <mat-label>City</mat-label>
+        <mat-select name="city" [(ngModel)]="selectedCity" required #ct="ngModel">
+          <mat-option *ngFor="let c of cities" [value]="c.id">{{ c.name }}</mat-option>
+        </mat-select>
+        <mat-error *ngIf="ct.invalid && (ct.touched || userForm.submitted)">City is required.</mat-error>
+      </mat-form-field>
+    </div>
+
+    <button mat-raised-button color="primary" type="submit">{{ 'Add' }}</button>
+    <button mat-raised-button color="primary" type="button" (click)="clearForm()">{{'Reset'}}</button>
+  </form>
+</div>
+
+<h2>User List</h2>
+<table border="1" width="100%">
+  <thead>
+    <tr>
+      <th>UserId</th>
+      <th>Name</th>
+      <th>Email</th>
+      <th>Mobile</th>
+      <th>State</th>
+      <th>City</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr *ngFor="let u of userSvc.users()">
+      <ng-container *ngIf="editingRow !== u.userId; else editRow">
+        <td>{{ u.userId }}</td>
+        <td>{{ u.firstName }} {{ u.lastName }}</td>
+        <td>{{ u.emailAddress }}</td>
+        <td>{{ u.mobile }}</td>
+        <td>{{ u.state }}</td>
+        <td>{{ u.city }}</td>
+        <td>
+          <button mat-raised-button color="accent" (click)="startInlineEdit(u)">Edit</button>
+        </td>
+      </ng-container>
+
+      <ng-template #editRow>
+        <td>{{ u.userId }}</td>
+        <td><input matInput [(ngModel)]="editData.firstName"></td>
+        <td><input matInput [(ngModel)]="editData.emailAddress"></td>
+        <td><input matInput [(ngModel)]="editData.mobile"></td>
+        <td>
+          <mat-select [(ngModel)]="editData.state" (selectionChange)="onEditStateChange()">
+            <mat-option *ngFor="let s of states" [value]="s.id">{{ s.name }}</mat-option>
+          </mat-select>
+        </td>
+        <td>
+          <mat-select [(ngModel)]="editData.city">
+            <mat-option *ngFor="let c of editCities" [value]="c.id">{{ c.name }}</mat-option>
+          </mat-select>
+        </td>
+        <td>
+          <button mat-raised-button color="primary" (click)="saveInline()">Save</button>
+          <button mat-raised-button color="warn" (click)="cancelInline()">Cancel</button>
+        </td>
+      </ng-template>
+    </tr>
+  </tbody>
+</table> -->
+<tbody>
+  <tr *ngFor="let u of users">
+    <ng-container *ngIf="editingRow !== u.userId; else editRow">
+      <td>{{ u.userId }}</td>
+      <td>{{ u.firstName }} {{ u.lastName }}</td>
+      <td>{{ u.emailAddress }}</td>
+      <td>{{ u.mobile }}</td>
+      <td>{{ u.state }}</td>
+      <td>{{ u.city }}</td>
+      <td>
+        <button mat-raised-button color="accent" (click)="startInlineEdit(u)">Edit</button>
+      </td>
+    </ng-container>
+
+    <ng-template #editRow>
+      <td>{{ u.userId }}</td>
+      <td><input matInput [(ngModel)]="editData.firstName"></td>
+      <td><input matInput [(ngModel)]="editData.emailAddress"></td>
+      <td><input matInput [(ngModel)]="editData.mobile"></td>
+
+      <td>
+        <mat-select [(ngModel)]="editData.state" (selectionChange)="onEditStateChange()">
+          <mat-option *ngFor="let s of states" [value]="s.id">{{ s.name }}</mat-option>
+        </mat-select>
+      </td>
+
+      <td>
+        <mat-select [(ngModel)]="editData.city">
+          <mat-option *ngFor="let c of editCities" [value]="c.id">{{ c.name }}</mat-option>
+        </mat-select>
+      </td>
+
+      <td>
+        <button mat-raised-button color="primary" (click)="saveInline()">Save</button>
+        <button mat-raised-button color="warn" (click)="cancelInline()">Cancel</button>
+      </td>
+    </ng-template>
+  </tr>
+</tbody>

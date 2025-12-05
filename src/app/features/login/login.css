@@ -1,0 +1,50 @@
+/* Container for centering the entire login card */
+.login-form-flex {
+    display: flex;
+    justify-content: center;
+    /* Center horizontally */
+    align-items: center;
+    /* Center vertically */
+    min-height: 100vh;
+    /* Ensure the container takes up the full viewport height */
+    background-color: #f0f2f5;
+    /* Light grey background, typical for login screens */
+}
+
+/* Style for the mat-card container */
+mat-card {
+    max-width: 400px;
+    /* Restrict the card's width on larger screens */
+    width: 100%;
+    /* Ensure it fills the container up to the max-width */
+    padding: 24px;
+    /* Add some internal padding */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    /* Add a subtle shadow for depth */
+}
+
+/* Style for the login form */
+form {
+    display: flex;
+    flex-direction: column;
+    /* Stack form fields and button vertically */
+    gap: 16px;
+    /* Add space between form fields and the button */
+}
+
+/* Ensure form fields take up the full width */
+mat-form-field {
+    width: 100%;
+}
+
+/* Center the button container */
+.button-flex-container {
+    display: flex;
+    justify-content: center;
+    /* Center the button horizontally */
+}
+
+/* Style the submit button */
+button[type="submit"] {
+    width: 100%;
+}

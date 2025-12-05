@@ -1,0 +1,77 @@
+.layout {
+    display: flex;
+}
+
+.sidebar {
+    width: 250px;
+    background: #2c3e50;
+}
+
+.content {
+    flex: 1;
+    background: #f0f0f0;
+    min-height: 100vh;
+    overflow-y: auto;
+    /* ✔ ensures vertical scrolling */
+    overflow-x: hidden;
+    /* ✔ prevents horizontal scroll */
+    padding: 20px;
+}
+
+/* REMOVE centering – it blocks vertical scroll */
+.container {
+    display: flex;
+    justify-content: center;
+    /* align-items removed */
+    min-height: auto;
+}
+
+.content-wrapper {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.form-box {
+    max-width: 100%;
+    width: 100%;
+    background: #fff;
+    padding: 16px;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    margin-bottom: 24px;
+}
+
+.row {
+    display: flex;
+    flex-wrap: wrap;
+    /* ✔ prevents overflow */
+    gap: 16px;
+}
+
+.field {
+    flex: 1;
+    min-width: 40%;
+    /* decreased from 250px */
+    max-width: 45%;
+    /* restricts how wide it can grow */
+}
+
+h2 {
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    overflow-x: auto;
+}
+
+table th,
+table td {
+    padding: 8px;
+    text-align: left;
+    white-space: normal;
+    /* ✔ allows wrapping, avoids horizontal overflow */
+}

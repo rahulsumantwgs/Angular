@@ -1,0 +1,8 @@
+<div class="chart-wrapper">
+  <div *ngIf="loading" class="loading">Loading chart...</div>
+
+  <apx-chart *ngIf="chartOptions.series.length > 0" [series]="chartOptions.series" [chart]="chartOptions.chart"
+    [title]="chartOptions.title" [xaxis]="chartOptions.xaxis">
+  </apx-chart>
+
+</div>

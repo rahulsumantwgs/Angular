@@ -1,0 +1,63 @@
+/* Root container */
+.app-container {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    background-color: #f5f6fa;
+}
+
+/* Header */
+.app-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #1976d2;
+    color: white;
+    padding: 0 20px;
+    height: 60px;
+}
+
+/* Main body */
+.app-body {
+    display: flex;
+    flex: 1;
+    overflow: hidden;
+}
+
+/* Sidebar */
+.app-sidebar {
+    width: 220px;
+    background-color: #263238;
+    color: white;
+    padding-top: 10px;
+}
+
+/* Navigation */
+.app-sidebar a {
+    display: block;
+    padding: 12px 20px;
+    color: white;
+    text-decoration: none;
+}
+.app-sidebar a.active,
+.app-sidebar a:hover {
+    background-color: #455a64;
+}
+
+/* Content area → scrolls properly */
+.app-content {
+    flex: 1;
+    padding: 20px;
+    background: #fff;
+    overflow-y: auto;     /* ✔ vertical scroll enabled */
+    overflow-x: hidden;   /* ✔ no horizontal overflow */
+}
+
+/* Footer */
+.footer {
+    background-color: #1976d2;
+    color: white;
+    text-align: center;
+    padding: 10px;
+    font-size: 14px;
+}

@@ -1,0 +1,16 @@
+.chart-wrapper {
+  max-width: 900px;
+  margin: 20px auto;
+  padding: 20px;
+}
+
+apx-chart {
+  min-height: 400px;
+  display: block;
+}
+
+.loading {
+  text-align: center;
+  font-size: 18px;
+  color: gray;
+}
